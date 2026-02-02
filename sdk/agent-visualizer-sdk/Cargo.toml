@@ -1,0 +1,56 @@
+# Cargo.toml for the Agent Visualizer SDK
+#
+# This is a library crate (not a binary) that other Rust projects
+# can use to register with and report status to the Agent Visualizer.
+#
+# ## Usage in other projects:
+# Add to their Cargo.toml:
+# ```toml
+# [dependencies]
+# agent-visualizer-sdk = { path = "../path/to/sdk/agent-visualizer-sdk" }
+# ```
+#
+# Or once published to crates.io:
+# ```toml
+# [dependencies]
+# agent-visualizer-sdk = "0.1"
+# ```
+
+[package]
+name = "agent-visualizer-sdk"
+version = "0.1.0"
+edition = "2021"
+description = "SDK for registering agentic projects with the Agent Visualizer dashboard"
+license = "MIT"
+repository = "https://github.com/yourusername/agent-visualizer"
+keywords = ["agent", "visualization", "monitoring", "dashboard"]
+categories = ["development-tools", "api-bindings"]
+
+# This is a library, not a binary
+[lib]
+name = "agent_visualizer_sdk"
+path = "src/lib.rs"
+
+[dependencies]
+# HTTP client for making API calls
+reqwest = { version = "0.12", features = ["json"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Async runtime
+tokio = { version = "1", features = ["rt", "macros"] }
+
+# Error handling
+thiserror = "1"
+
+# UUID for generating IDs
+uuid = { version = "1", features = ["v4"] }
+
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+
+[dev-dependencies]
+# For testing
+tokio-test = "0.4"

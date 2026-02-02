@@ -1,0 +1,85 @@
+# Cargo.toml - The manifest file for Rust projects
+# Think of this like package.json in Node.js
+#
+# Learn more: https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[package]
+name = "agent-visualizer-backend"   # The name of your binary/library
+version = "0.1.0"                    # Semantic versioning (major.minor.patch)
+edition = "2021"                     # Rust edition - use 2021 for modern features
+description = "Backend server for Agentic Work Visualizer"
+authors = ["Your Name"]
+
+# Compiler settings
+[profile.dev]
+# Debug builds: fast compilation, slow runtime
+opt-level = 0    # No optimization (faster compile)
+
+[profile.release]
+# Release builds: slow compilation, fast runtime
+opt-level = 3    # Maximum optimization
+
+# Dependencies - external crates (libraries) we use
+# Crates are published at https://crates.io
+[dependencies]
+# ============================================
+# WEB FRAMEWORK
+# ============================================
+
+# Axum - Modern async web framework built on Tokio
+# Why Axum? Fast, ergonomic, built by Tokio team, great for APIs
+axum = { version = "0.7", features = ["ws"] }  # "ws" enables WebSocket support
+
+# Tower-HTTP - Middleware for HTTP services
+# Provides CORS, compression, tracing, etc.
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+
+# ============================================
+# ASYNC RUNTIME
+# ============================================
+
+# Tokio - THE async runtime for Rust
+# "full" includes everything: networking, timers, sync primitives
+tokio = { version = "1", features = ["full"] }
+
+# Futures - Utilities for working with async code
+futures = "0.3"
+
+# ============================================
+# SERIALIZATION
+# ============================================
+
+# Serde - THE serialization framework for Rust
+# Converts Rust structs <-> JSON, YAML, etc.
+serde = { version = "1", features = ["derive"] }  # "derive" enables #[derive(Serialize, Deserialize)]
+serde_json = "1"  # JSON support specifically
+
+# ============================================
+# DATABASE
+# ============================================
+
+# Sled - Embedded key-value database (pure Rust)
+# Like SQLite but for key-value data. No external server needed.
+sled = "0.34"
+
+# ============================================
+# UTILITIES
+# ============================================
+
+# UUID generation for unique IDs
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Date/time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Logging/tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling made easier
+thiserror = "1"    # For defining custom error types
+anyhow = "1"       # For easy error propagation
+
+[dev-dependencies]
+# Dependencies only used for testing
+tokio-test = "0.4"
